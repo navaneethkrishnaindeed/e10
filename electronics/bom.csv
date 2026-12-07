@@ -1,0 +1,37 @@
+ref,qty,value,spec,approx_inr,supplier_class
+F1,1,1A slow-blow,5x20 mm holder,30,local electronics
+D1,1,1N5819,reverse polarity 12V,8,local / Robu
+D2,1,1N4148,trigger isolation,3,local
+D3,1,1N5819,motor flyback,8,local
+D4,1,1N4148,manual-advance isolation,3,local
+C1,1,47uF 25V,low-leakage electrolytic,10,local
+C2,1,100nF 50V,cam pulse,3,local
+C3,1,100nF 50V,555 trigger,3,local
+C4,1,100nF 50V,555 to SET,3,local
+C5,1,1000uF 25V,rail,15,local
+C6,1,100nF 50V,555 decouple,3,local
+C7,1,10nF 50V,555 pin5,3,local
+R1,1,220k 0.25W,Tmin stopper,2,local
+RV1,1,2M linear panel pot,interval,40,local / Amazon.in
+R2,1,10k,TRIG pull-up,2,local
+R3,1,10k,/RESET pull-up,2,local
+R4,1,2.2k,green LED,2,local
+R5,1,2.2k,yellow LED,2,local
+R6,1,2.2k,red LED,2,local
+R7,1,100,MOSFET gate,2,local
+R8,1,10k,gate pulldown,2,local
+R9,1,10k,RESET pulldown,2,local
+R10,1,10k,SET pulldown,2,local
+U1,1,TLC555 or LMC555 or ICM7555,DIP8 CMOS 555,40,Robu / TI
+U2,1,CD4013BE,DIP14 dual D FF,20,local
+Q1,1,IRLZ44N,logic-level N-MOSFET TO-220,50,Robu
+LED1,1,5mm green,power,5,local
+LED2,1,5mm yellow,wait,5,local
+LED3,1,5mm red,advance,5,local
+SW1,1,SPST toggle,START/PAUSE,25,local
+SW2,1,momentary NO 12mm,MANUAL ADVANCE,20,local
+SW3,1,KW11-3Z roller,cam,20,Robu
+J1,1,DC jack 5.5/2.1,12V inlet,15,local
+PSU,1,12V 2A adapter,with 5.5/2.1,250,Amazon.in
+PCB,1,perfboard 70x50,or custom later,30,local
+HDR,1,screw terminals 5.08 8-way,field wiring,40,local

@@ -1,0 +1,37 @@
+E10 12V timer indexer — connection list
+
+12V_IN  -- F1 -- D1.cathode = +12
+adapter- = GND
+D1.anode = 12V_IN (reverse protection)
+
++12 -- C5 1000uF -- GND
++12 -- C6 100n -- GND (at U1)
++12 -- U1.8  U2.14
+GND -- U1.1  U2.7  Q1.source
+
+U1 TLC555
+  2 /TRIG -- R2 10k to +12; C3 from CAM_PULSE; D2 from CAM_PULSE
+  3 OUT -- LED2+R5 to GND; C4 to U2.SET
+  4 /RESET -- R3 10k to +12; SW1 PAUSE to GND
+  5 CONT -- C7 10n to GND
+  6 THR -- U1.7 -- C1 to GND -- R1 220k -- RV1 2M -- +12
+  7 DIS -- (joined to 6)
+
+U2 CD4013 FF1
+  1 Q -- R7 100 -- Q1.gate; R8 10k to GND; LED3+R6 to GND
+  3 CLK -- GND
+  4 RESET -- R9 10k to GND; C2 from SW3 NO
+  5 DATA -- GND
+  6 SET -- R10 10k to GND; C4 from U1.3; D4 from SW2 ADVANCE
+  unused FF2 control pins -- GND
+
+SW3 KW11 COM -- +12
+SW3 NO -- C2 -- U2.4 and (via D2) U1.2
+
+SW2 ADVANCE -- +12 through 1k -- D4 -- U2.6
+
+Q1 IRLZ44N drain -- motor- and D3.anode
+D3.cathode -- +12
+motor+ -- +12
+
+LED1 green -- R4 2.2k -- +12 to GND

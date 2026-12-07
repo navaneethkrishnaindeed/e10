@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220mm" height="230mm" viewBox="0 0 220 230">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="8" y="8" font-size="4" font-family="Arial">Exploded assembly (schematic)</text>
+  <text x="8" y="13" font-size="2.5" font-family="Arial">E10  units mm  do not scale</text>
+  <rect x="30" y="40" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="55" y="62" text-anchor="middle" font-size="2.2" font-family="Arial">left plate + cam + KW11</text>
+<rect x="90" y="40" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="115" y="62" text-anchor="middle" font-size="2.2" font-family="Arial">supply shaft + hubs</text>
+<rect x="150" y="40" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="175" y="62" text-anchor="middle" font-size="2.2" font-family="Arial">tractor shaft + sprockets</text>
+<rect x="30" y="100" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="55" y="122" text-anchor="middle" font-size="2.2" font-family="Arial">take-up + slip clutch</text>
+<rect x="90" y="100" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="115" y="122" text-anchor="middle" font-size="2.2" font-family="Arial">right plate + motor</text>
+<rect x="150" y="100" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="175" y="122" text-anchor="middle" font-size="2.2" font-family="Arial">window + front cover</text>
+<rect x="30" y="160" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="55" y="182" text-anchor="middle" font-size="2.2" font-family="Arial">electronics box</text>
+<rect x="90" y="160" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="115" y="182" text-anchor="middle" font-size="2.2" font-family="Arial">M4 spacers ×4</text>
+<rect x="150" y="160" width="50" height="40" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="175" y="182" text-anchor="middle" font-size="2.2" font-family="Arial">paper roll 120 mm</text>
+<line x1="80" y1="60" x2="90" y2="60" stroke="#000" stroke-width="0.3"/>
+<line x1="140" y1="60" x2="150" y2="60" stroke="#000" stroke-width="0.3"/>
+<text x="10" y="220" font-size="2.4" font-family="Arial">Assemble shafts through left plate, then right plate. See docs/assembly.md.</text>
+</svg>

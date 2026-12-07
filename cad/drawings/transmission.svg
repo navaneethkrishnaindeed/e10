@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230mm" height="120mm" viewBox="0 0 230 120">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="8" y="8" font-size="4" font-family="Arial">Roller and transmission</text>
+  <text x="8" y="13" font-size="2.5" font-family="Arial">E10  units mm  do not scale</text>
+  <text x="10" y="20" font-size="2.6" font-family="Arial">Tractor shaft 198 mm × Ø8</text>
+<text x="10" y="28" font-size="2.6">Supply shaft 178 mm × Ø8</text>
+<text x="10" y="36" font-size="2.6">Take-up shaft 188 mm × Ø8</text>
+<text x="10" y="50" font-size="2.6">Stack from cam side:</text>
+<text x="10" y="58" font-size="2.6">cam 8 → plate 6 → collar 8 → sprocket 12 → paper 96 → sprocket 12 → collar 8 → plate 6 → pulley 12 → coupling 28</text>
+<text x="10" y="72" font-size="2.6">Sprocket pitch Ø 48.510  pin circle span 108.0 mm</text>
+<text x="10" y="86" font-size="2.6">GT2 16T printed pulleys, 6 mm belt, felt slip clutch on take-up.</text>
+<text x="10" y="100" font-size="2.6">No smooth pinch rollers in the feed path.</text>
+</svg>

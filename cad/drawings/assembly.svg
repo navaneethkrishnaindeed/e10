@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="250mm" viewBox="0 0 250 250">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="8" y="8" font-size="4" font-family="Arial">Overall assembly — left side</text>
+  <text x="8" y="13" font-size="2.5" font-family="Arial">E10  units mm  do not scale</text>
+  <rect x="20" y="40" width="200" height="180" fill="none" stroke="#000" stroke-width="0.4"/>
+<circle cx="72.0" cy="164.0" r="45" fill="none" stroke="#888" stroke-dasharray="2 2"/>
+<circle cx="182.0" cy="164.0" r="45" fill="none" stroke="#888" stroke-dasharray="2 2"/>
+<circle cx="132.0" cy="108.0" r="22.5" fill="none" stroke="#000" stroke-width="0.5"/>
+<rect x="210" y="68.0" width="8" height="80" fill="none" stroke="#000"/>
+<text x="20" y="30" font-size="3" font-family="Arial">left side view  1:1 mm on 200×180 plate</text>
+<text x="62.0" y="168.0" font-size="2.5">supply</text>
+<text x="122.0" y="80.0" font-size="2.5">tractor</text>
+<text x="172.0" y="168.0" font-size="2.5">take-up</text>
+<text x="222" y="90" font-size="2.5">window</text>
+<text x="20" y="232" font-size="2.5">inner width 150.0  paper 120.0  shafts 8 mm  608ZZ</text>
+</svg>

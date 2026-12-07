@@ -1,0 +1,27 @@
+category,item,spec,qty,unit,min_inr,rec_inr,supplier
+mechanical,shaft rod,8 mm silver steel 1 m,1,m,180,280,local hardware
+mechanical,bearing,608ZZ 8x22x7,6,pcs,15,25,Robu
+mechanical,M4 threaded rod,1 m,1,m,40,60,local
+mechanical,M4 nylock kit,nylock+washer,10,pcs,3,4,local
+mechanical,felt,1-2 mm 100x100,1,sheet,40,80,craft shop
+mechanical,GT2 belt 6 mm,~200 mm closed,1,pcs,40,120,Robu
+mechanical,rubber feet,12 mm,4,pcs,5,10,local
+mechanical,cardboard core,32 mm ID,2,pcs,0,10,reuse plotter
+drive,geared DC motor,JGA25-370 12V 30RPM (min) / 37mm 12V 30RPM (rec),1,pcs,370,550,Robu
+drive,steel dowel,3 mm x 10 mm,24,pcs,2.5,3.8,hardware
+drive,M3 grub,6 mm,12,pcs,1.7,2.5,local
+print,filament,PLA 350 g (min) / PETG 400 g (rec),1,spool-portion,250,450,local filament
+electronics,PSU,12 V 2 A 5.5/2.1,1,pcs,200,250,Amazon.in
+electronics,TLC555,CMOS DIP8,1,pcs,25,40,Robu
+electronics,CD4013,DIP14,1,pcs,15,20,local
+electronics,IRLZ44N,TO-220,1,pcs,40,50,Robu
+electronics,passives kit,R/C/D/LED,1,kit,80,120,local
+electronics,panel pot,2 M linear,1,pcs,30,40,local
+electronics,KW11-3Z,roller lever,1,pcs,15,20,Robu
+electronics,switches,toggle+momentary,2,pcs,15,22.5,local
+electronics,perfboard pack,board+jack+fuse+terminals,1,kit,80,120,local
+paper,DIY 80 GSM,A4 spliced punched,1,roll-eq,200,200,stationer
+paper,custom printed roll,120 mm ISO holes,1,roll,0,800,continuous stationery converter
+misc,M3 screw kit,mixed lengths ~80,1,kit,80,120,local
+misc,wire heatshrink,24 AWG,1,kit,40,60,local
+misc,hex keys,1.5/2/2.5,1,set,40,80,local

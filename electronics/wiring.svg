@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="150mm" viewBox="0 0 240 150">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="8" y="8" font-size="4" font-family="Arial">E10 field wiring</text>
+  <g font-family="Arial" font-size="2.6">
+    <text x="10" y="24">Adapter 12V+  —red—  F1  —  D1  —  12V rail (box)</text>
+    <text x="10" y="32">Adapter 12V−  —black—  GND rail</text>
+    <text x="10" y="44">Motor +  —orange—  12V rail</text>
+    <text x="10" y="52">Motor −  —brown—  MOSFET drain  (source to GND, D3 flyback)</text>
+    <text x="10" y="64">KW11 COM  —grey—  12V rail</text>
+    <text x="10" y="72">KW11 NO   —white—  C2  —  CD4013 RESET and 555 TRIG (see circuit.md)</text>
+    <text x="10" y="84">PAUSE toggle  —  555 pin4 and CD4013 CLR to GND when paused</text>
+    <text x="10" y="92">ADVANCE button  —  12V through 10k into CD4013 SET</text>
+    <text x="10" y="108">Green LED  12V—2.2k—LED—GND</text>
+    <text x="10" y="116">Yellow LED  555 pin3—2.2k—LED—GND</text>
+    <text x="10" y="124">Red LED  CD4013 Q—2.2k—LED—GND</text>
+    <text x="10" y="140">Twist motor pair. Keep cam pair short. Insulate MOSFET tab.</text>
+  </g>
+</svg>

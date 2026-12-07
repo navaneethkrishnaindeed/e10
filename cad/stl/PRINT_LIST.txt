@@ -1,0 +1,27 @@
+E10 print list (PETG, 220 x 220 x 250 mm bed)
+
+side_plate_left.stl          x1
+side_plate_right.stl         x1
+sprocket_hub.stl             x2
+supply_hub.stl               x2
+takeup_hub_idle.stl          x1
+takeup_hub_driven.stl        x1
+paper_guide_rear.stl         x1
+window_frame.stl             x1
+motor_mount.stl              x1
+shaft_coupling_6_8.stl       x1
+cam_disc.stl                 x1
+switch_mount.stl             x1
+pulley_16t_gt2.stl           x2
+clutch_pressure_cap.stl      x1
+drag_brake.stl               x1
+bearing_cap.stl              x6
+shaft_collar.stl             x4
+electronics_box.stl          x1
+electronics_lid.stl          x1
+front_cover.stl              x1
+spacer_m4.stl                x4   (print standing)
+punch_jig_base.stl           x1
+punch_jig_lid.stl            x1
+
+See docs/printed-parts.md for infill and orientation.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140mm" height="140mm" viewBox="0 0 140 140">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="8" y="8" font-size="4" font-family="Arial">Tractor sprocket hub</text>
+  <text x="8" y="13" font-size="2.5" font-family="Arial">E10  units mm  do not scale</text>
+  <circle cx="70" cy="80" r="22.5" fill="none" stroke="#000" stroke-width="0.4"/>
+<circle cx="70" cy="80" r="26.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="70" cy="80" r="4.0" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="70" cy="80" r="24.255" fill="none" stroke="#c00" stroke-width="0.2" stroke-dasharray="2 1"/>
+<circle cx="94.25521332720484" cy="80.0" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="91.00563091557028" cy="92.12760666360242" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="82.12760666360242" cy="101.00563091557026" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="70.0" cy="104.25521332720484" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="57.87239333639758" cy="101.00563091557028" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="48.99436908442972" cy="92.12760666360242" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="45.74478667279516" cy="80.0" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="48.99436908442973" cy="67.87239333639758" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="57.872393336397565" cy="58.994369084429735" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="70.0" cy="55.74478667279516" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="82.12760666360242" cy="58.99436908442973" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="91.00563091557026" cy="67.87239333639756" r="1.5" fill="none" stroke="#000" stroke-width="0.25"/>
+<text x="10" y="18" font-size="2.6" font-family="Arial">pitch Ø 48.510  hub Ø 45.0  12× Ø3.0×10.0 steel  width 12.0</text>
+<text x="10" y="24" font-size="2.6" font-family="Arial">one tooth = 12.7 mm paper; 3 lobes → 50.8 mm</text>
+</svg>
