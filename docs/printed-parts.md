@@ -10,8 +10,8 @@ Walls are “perimeters” in typical slicer language. Infill is gyroid or cubic
 
 | Part name | Qty | Material | Orientation | Infill | Walls | Approx. size (mm) | Purpose | Hardware |
 |---|---:|---|---|---:|---:|---|---|---|
-| side_plate_left | 1 | PETG | Inner face on bed | 40 % | 4 | 200 × 180 × 6 + bosses | Left frame, cam side | 608ZZ × 3, M3, KW11 |
-| side_plate_right | 1 | PETG | Inner face on bed | 40 % | 4 | 200 × 180 × 6 + bosses | Right frame, motor side | 608ZZ × 3, M3, motor |
+| side_plate_left | 1 | PETG | Inner face on bed | 40 % | 4 | 200 × 200 × 6 + bosses | Left frame, cam side | 608ZZ × 4, M3, KW11 |
+| side_plate_right | 1 | PETG | Inner face on bed | 40 % | 4 | 200 × 200 × 6 + bosses | Right frame, motor side | 608ZZ × 4, M3, motor |
 | sprocket_hub | 2 | PETG | Axis vertical | 50 % | 5 | Ø62 × 12 | Pin carrier | 12 × Ø3×10 dowel, M3 set, 8 mm shaft |
 | supply_hub | 2 | PETG | Axis vertical | 40 % | 4 | Ø31.6 × 16 | 32 mm core drive | 8 mm shaft, M3 set |
 | takeup_hub_driven | 1 | PETG | Axis vertical | 40 % | 4 | Ø31.6 × 20 | Core + clutch face | 8 mm shaft, felt, M4 nylock |
@@ -25,14 +25,21 @@ Walls are “perimeters” in typical slicer language. Infill is gyroid or cubic
 | pulley_16t_gt2 | 2 | PETG | Axis vertical | 40 % | 4 | Ø18 × 12 | Take-up belt | M3 set, 8 mm |
 | clutch_pressure_cap | 1 | PETG | Flat on bed | 40 % | 4 | Ø28 × 8 | Compresses felt | M4 nylock, washer |
 | drag_brake | 1 | PETG | Flat on bed | 30 % | 3 | 30 × 16 × 10 | Felt pad on supply | M3, felt |
-| bearing_cap | 6 | PETG | Flat on bed | 30 % | 3 | Ø28 × 3 | Retain 608ZZ | M3 × 2 |
+| bearing_cap | 8 | PETG | Flat on bed | 30 % | 3 | Ø28 × 3 | Retain 608ZZ | M3 × 2 |
+| idler_sleeve | 2 | PETG | Axis vertical | 40 % | 4 | Ø20 × 22 | Paper turn above window | 8 mm shaft |
 | shaft_collar | 4 | PETG | Axis vertical | 40 % | 4 | Ø16 × 8 | End play | M3 set, 8 mm |
 | electronics_box | 1 | PETG | Floor on bed | 30 % | 3 | 90 × 70 × 40 | Timer housing | M3, glands |
 | electronics_lid | 1 | PETG | Flat on bed | 20 % | 3 | 90 × 70 × 3 | Lid | M3 |
-| front_cover | 1 | PETG | Flat on bed | 20 % | 3 | 162 × 180 × 2.5 | Debris shield | M3 |
+| front_cover | 1 | PETG | Flat on bed | 20 % | 3 | 162 × 200 × 2.5 | Front bezel, 80 mm window | M3 |
+| top_cover | 1 | PETG | Flat on bed | 20 % | 3 | 162 × 200 × 2.5 | Top lid | M3 |
+| rear_cover | 1 | PETG | Flat on bed | 20 % | 3 | 162 × 200 × 2.5 | Rear lid | M3 |
+| trap_housing | 1 | PETG | Flat on bed | 40 % | 4 | 148 × 88 × 108 | Hopper + 35° plate slot + drawer mouth | M3, steel plate |
+| pellet_chute | 1 | PETG | Flat on bed | 30 % | 3 | 122 × 16 × 45 | Plate lower edge into drawer | none |
+| pellet_tray | 1 | PETG | Flat on bed | 30 % | 3 | 128 × 78 × 20 | Sliding pellet drawer | none |
+| motor_shroud | 1 | PETG | Side on bed | 20 % | 3 | 48 × 70 × 48 | Covers 37 mm motor | none |
 | punch_jig_base | 1 | PETG | Flat on bed | 30 % | 3 | 160 × 70 × 8 | Hole punch register | 4 mm punch pin |
 | punch_jig_lid | 1 | PETG | Flat on bed | 30 % | 3 | 160 × 70 × 4 | Holds strip | M3 hinges/screws |
-| spacer_m4 | 4 | PETG | Axis vertical | 30 % | 3 | Ø12 × 150 | Inner-width standoffs | M4 rod |
+| spacer_m4 | 3 | PETG | Axis vertical | 30 % | 3 | Ø12 × 150 | Standoffs (none through the window) | M4 rod |
 
 Sprocket hub flange is Ø52 mm; the cylindrical hub is Ø45 mm. Pins add ~5 mm radial protrusion.
 
@@ -48,6 +55,8 @@ Sprocket hub flange is Ø52 mm; the cylindrical hub is Ø45 mm. Pins add ~5 mm r
 | Paper cores | Cardboard 32 mm ID, or print only the hubs |
 | Felt | Wool/synthetic disc, 1–2 mm |
 | GT2 belt | 6 mm wide closed loop, ~200 mm |
+| Trap plate | 140 × 130 × 4 mm mild steel at 35° |
+| Trap rubber | 3 mm sheet, cut to plate |
 
 ## Print notes
 

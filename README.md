@@ -24,7 +24,9 @@ Default advance: **50.8 mm** (four 12.7 mm hole pitches). Default interval: **40
 | [bom/](bom/) | Full INR BOM, fastener schedule, min vs recommended |
 | [jigs/](jigs/) | Tractor-hole punch jig |
 
-Start here: [docs/architecture.md](docs/architecture.md), then [docs/assembly.md](docs/assembly.md), [bom/BOM.md](bom/BOM.md).
+Start here: [docs/architecture.md](docs/architecture.md), then [docs/trap.md](docs/trap.md), [docs/assembly.md](docs/assembly.md), [bom/BOM.md](bom/BOM.md).
+
+Finished-machine model: [cad/step/E10_assembly.step](cad/step/E10_assembly.step).
 
 ## Build the CAD exports
 

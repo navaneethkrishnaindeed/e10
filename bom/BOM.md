@@ -9,14 +9,16 @@ Paper printing is the swing item and is listed separately.
 | Item | Spec | Qty | Min ₹ | Rec ₹ | Supplier class |
 |---|---|---:|---:|---:|---|
 | 8 mm silver steel / SS rod | 1 m, cut to 180/200/190 | 1 m | 180 | 280 | local hardware / bearing shop |
-| 608ZZ bearings | 8×22×7 metal | 6 | 90 | 150 | Robu / local |
+| 608ZZ bearings | 8×22×7 metal | 8 | 90 | 200 | Robu / local |
 | M4 threaded rod | 1 m, cut 4× ~170 | 1 m | 40 | 60 | local |
 | M4 nylock + washers | clutch + corners | 10 | 30 | 40 | local |
 | Felt sheet | 1–2 mm, 100×100 | 1 | 40 | 80 | craft / hardware |
 | GT2 belt 6 mm | closed ~200 mm, or 3 mm O-ring | 1 | 40 | 120 | Robu |
 | Rubber feet | 12 mm | 4 | 20 | 40 | local |
 | 32 mm cardboard cores | from plotter rolls | 2 | 0 | 20 | reuse |
-| **Subtotal mechanical** | | | **440** | **790** | |
+| Trap steel plate | 140 × 130 × 4 mm mild steel | 1 | 80 | 150 | local fabricator |
+| Trap rubber sheet | 3 mm, cut to plate | 1 | 40 | 80 | hardware |
+| **Subtotal mechanical** | | | **560** | **1020** | |
 
 ## Motors and transmission
 
@@ -71,8 +73,8 @@ Paper printing is the swing item and is listed separately.
 
 | Build | Mechanical | Drive | Print | Electronics | Paper | Misc | **Total** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Minimum-cost** | 440 | 450 | 250 | 515 | 200 | 160 | **₹2 015** |
-| **Recommended** | 790 | 670 | 450 | 705 | 800 | 260 | **₹3 675** |
+| **Minimum-cost** | 560 | 450 | 300 | 515 | 200 | 160 | **₹2 185** |
+| **Recommended** | 1020 | 670 | 550 | 705 | 800 | 260 | **₹4 005** |
 
 Custom production paper can push the first roll toward ₹2 500; hardware still sits well under ₹10 000. Reliability money is in the **37 mm motor, PETG, metal 608ZZ, steel pins**, not in a second microcontroller.
 

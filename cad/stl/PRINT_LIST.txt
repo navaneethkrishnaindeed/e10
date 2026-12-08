@@ -15,12 +15,19 @@ switch_mount.stl             x1
 pulley_16t_gt2.stl           x2
 clutch_pressure_cap.stl      x1
 drag_brake.stl               x1
-bearing_cap.stl              x6
+bearing_cap.stl              x8
+idler_sleeve.stl             x2
 shaft_collar.stl             x4
 electronics_box.stl          x1
 electronics_lid.stl          x1
 front_cover.stl              x1
-spacer_m4.stl                x4   (print standing)
+top_cover.stl                x1
+rear_cover.stl               x1
+trap_housing.stl             x1
+pellet_chute.stl             x1
+pellet_tray.stl              x1
+motor_shroud.stl             x1
+spacer_m4.stl                x3   (print standing)
 punch_jig_base.stl           x1
 punch_jig_lid.stl            x1
 

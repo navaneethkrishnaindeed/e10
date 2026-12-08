@@ -28,12 +28,12 @@ def side_plate(cam_side: bool) -> cq.Workplane:
     Print: flip so inner face (bosses) is on the bed — slicer: rotate 180 about X, or print as-is with outer on bed (bosses up). Recommended: bosses up.
     """
     body = _plate_xy()
-    for xy in (P.SUPPLY_XY, P.TRACTOR_XY, P.TAKEUP_XY):
+    for xy in P.SHAFT_XY:
         body = body.union(_bearing_boss(*xy))
 
     solid = body
     pocket_z = P.PLATE_T + P.BOSS_H - P.BEARING_W
-    for x, y in (P.SUPPLY_XY, P.TRACTOR_XY, P.TAKEUP_XY):
+    for x, y in P.SHAFT_XY:
         bore = (
             cq.Workplane("XY")
             .transformed(offset=(x, y, pocket_z))
@@ -58,7 +58,7 @@ def side_plate(cam_side: bool) -> cq.Workplane:
         solid = solid.cut(rod)
 
     # Cap screw holes around each bearing (M3, 20 mm PCD-ish on 16 mm)
-    for cx, cy in (P.SUPPLY_XY, P.TRACTOR_XY, P.TAKEUP_XY):
+    for cx, cy in P.SHAFT_XY:
         for ang in (45.0, 135.0, 225.0, 315.0):
             dx = 12.0 * math.cos(math.radians(ang))
             dy = 12.0 * math.sin(math.radians(ang))
@@ -91,8 +91,8 @@ def side_plate(cam_side: bool) -> cq.Workplane:
                 .extrude(P.PLATE_T + 4)
             )
             solid = solid.cut(hs)
-        # electronics box
-        for x, y in ((24.0, 100.0), (64.0, 100.0), (24.0, 132.0), (64.0, 132.0)):
+        # electronics box — outside, rear, below the aiming window
+        for x, y in ((24.0, 70.0), (64.0, 70.0), (24.0, 102.0), (64.0, 102.0)):
             hs = (
                 cq.Workplane("XY")
                 .transformed(offset=(x, y, -1))
@@ -565,7 +565,7 @@ def front_cover() -> cq.Workplane:
     body = cq.Workplane("XY").box(w, P.PLATE_H, 2.5, centered=(True, False, False))
     win = (
         cq.Workplane("XY")
-        .transformed(offset=(0, P.TRACTOR_XY[1] - P.WINDOW / 2.0, -1))
+        .transformed(offset=(0, P.WINDOW_Z0, -1))
         .box(P.WINDOW, P.WINDOW, 6, centered=(True, False, False))
     )
     body = body.cut(win)
@@ -656,6 +656,155 @@ def punch_jig_lid() -> cq.Workplane:
     return body
 
 
+def trap_housing() -> cq.Workplane:
+    """Box behind the window: 35° plate slot, hopper floor, drawer mouth at the front bottom."""
+    w = P.INNER_WIDTH - 2.0
+    d = 88.0
+    h = 108.0
+    t = 3.0
+    body = cq.Workplane("XY").box(w, d, h, centered=(True, True, False))
+    inner = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, t, t))
+        .box(w - 2 * t, d - t, h - t, centered=(True, True, False))
+    )
+    body = body.cut(inner)
+    opening = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, d / 2.0, 8.0 + P.WINDOW / 2.0))
+        .box(P.WINDOW + 2.0, 20.0, P.WINDOW + 2.0, centered=(True, True, True))
+    )
+    body = body.cut(opening)
+    plate = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, -6.0, 50.0), rotate=(P.TRAP_ANGLE_DEG, 0, 0))
+        .box(P.TRAP_STEEL_W + 2.0, P.TRAP_STEEL_T + 0.8, P.TRAP_STEEL_H + 8.0, centered=(True, True, True))
+    )
+    body = body.cut(plate)
+    # Hopper ramp: pellets slide toward the front-bottom drawer
+    ramp = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, -10.0, 18.0), rotate=(-32.0, 0, 0))
+        .box(w - 8.0, 3.0, 70.0, centered=(True, True, True))
+    )
+    body = body.union(ramp)
+    envelope = cq.Workplane("XY").box(w, d, h, centered=(True, True, False))
+    body = body.intersect(envelope)
+    # Drawer mouth at front-bottom (print +Y is housing front → world +X)
+    mouth = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, d / 2.0 - 8.0, 2.0))
+        .box(w - 18.0, 50.0, 22.0, centered=(True, True, False))
+    )
+    body = body.cut(mouth)
+    for x, z in ((-w / 2 + 8, 12), (w / 2 - 8, 12), (-w / 2 + 8, h - 12), (w / 2 - 8, h - 12)):
+        hs = (
+            cq.Workplane("YZ")
+            .workplane(offset=w / 2.0 if x > 0 else -w / 2.0)
+            .transformed(offset=(0, z, 0))
+            .circle(P.M3_CLR / 2.0)
+            .extrude(-8 if x > 0 else 8)
+        )
+        body = body.cut(hs)
+    return body
+
+
+def pellet_tray() -> cq.Workplane:
+    """Drawer: open top, front lip. Slides out under the hopper."""
+    w = P.INNER_WIDTH - 22.0
+    d = 70.0
+    h = 20.0
+    t = 2.0
+    body = cq.Workplane("XY").box(w, d, h, centered=(True, True, False))
+    pocket = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, -t, t))
+        .box(w - 2 * t, d - t, h, centered=(True, True, False))
+    )
+    body = body.cut(pocket)
+    lip = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, d / 2.0 + 4.0, 0))
+        .box(w, 8.0, 8.0, centered=(True, True, False))
+    )
+    return body.union(lip)
+
+
+def idler_sleeve() -> cq.Workplane:
+    """Printed tube on the idler shaft. Two per machine, at the paper edges. No pins."""
+    L = P.IDLER_SLEEVE_L
+    body = cq.Workplane("XY").circle(P.IDLER_OD / 2.0).extrude(L)
+    bore = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, 0, -1))
+        .circle(P.SHAFT_BORE / 2.0)
+        .extrude(L + 4)
+    )
+    return body.cut(bore)
+
+
+def pellet_chute() -> cq.Workplane:
+    """Short ramp from plate lower edge into the drawer (printed, sits in the housing)."""
+    body = (
+        cq.Workplane("XY")
+        .transformed(rotate=(-32.0, 0, 0))
+        .box(P.TRAP_STEEL_W - 8.0, 3.0, 45.0, centered=(True, True, True))
+    )
+    walls = (
+        cq.Workplane("XY")
+        .transformed(rotate=(-32.0, 0, 0))
+        .box(P.TRAP_STEEL_W - 8.0, 16.0, 3.0, centered=(True, True, True))
+    )
+    return body.union(walls)
+
+
+def top_cover() -> cq.Workplane:
+    w = P.INNER_WIDTH + 2 * P.PLATE_T
+    body = cq.Workplane("XY").box(w, P.PLATE_W, 2.5, centered=(True, False, False))
+    for y in (10.0, P.PLATE_W - 10.0):
+        for x in (-w / 2 + 8, w / 2 - 8):
+            hs = (
+                cq.Workplane("XY")
+                .transformed(offset=(x, y, -1))
+                .circle(P.M3_CLR / 2.0)
+                .extrude(6)
+            )
+            body = body.cut(hs)
+    return body
+
+
+def rear_cover() -> cq.Workplane:
+    w = P.INNER_WIDTH + 2 * P.PLATE_T
+    body = cq.Workplane("XY").box(w, P.PLATE_H, 2.5, centered=(True, False, False))
+    for y in (10.0, P.PLATE_H - 10.0):
+        for x in (-w / 2 + 8, w / 2 - 8):
+            hs = (
+                cq.Workplane("XY")
+                .transformed(offset=(x, y, -1))
+                .circle(P.M3_CLR / 2.0)
+                .extrude(6)
+            )
+            body = body.cut(hs)
+    return body
+
+
+def motor_shroud() -> cq.Workplane:
+    body = cq.Workplane("XY").box(48.0, 70.0, 48.0, centered=(True, False, False))
+    hollow = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, 2.0, 2.0))
+        .box(44.0, 70.0, 44.0, centered=(True, False, False))
+    )
+    body = body.cut(hollow)
+    shaft = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, -1, 24.0))
+        .circle(12.0)
+        .extrude(8)
+    )
+    return body.cut(shaft)
+
+
 PARTS = {
     "side_plate_left": lambda: side_plate(True),
     "side_plate_right": lambda: side_plate(False),
@@ -677,6 +826,13 @@ PARTS = {
     "electronics_box": electronics_box,
     "electronics_lid": electronics_lid,
     "front_cover": front_cover,
+    "trap_housing": trap_housing,
+    "pellet_tray": pellet_tray,
+    "idler_sleeve": idler_sleeve,
+    "pellet_chute": pellet_chute,
+    "top_cover": top_cover,
+    "rear_cover": rear_cover,
+    "motor_shroud": motor_shroud,
     "spacer_m4": spacer_m4,
     "punch_jig_base": punch_jig_base,
     "punch_jig_lid": punch_jig_lid,

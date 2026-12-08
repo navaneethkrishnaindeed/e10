@@ -146,7 +146,7 @@ Hole tear-out (order of magnitude): 80 GSM tear ~ 200–400 N/m × 2 mm engaged 
 
 ## 10. Shafts and bearings
 
-Three 8 mm shafts, 608ZZ (8 × 22 × 7) each end.
+Four 8 mm shafts (supply, tractor, take-up, idler), 608ZZ (8 × 22 × 7) each end.
 
 Radial load per bearing ≪ 8 mm steel yield. 608ZZ dynamic rating is hundreds of newtons. No further strength calc required.
 

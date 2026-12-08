@@ -2,7 +2,7 @@
 
 | Fastener | Length | Qty | Where |
 |---|---:|---:|---|
-| M3 pan | 8 mm | 24 | bearing caps (6 caps × 4, or 2 per cap if you skip two holes) |
+| M3 pan | 8 mm | 32 | bearing caps (8 caps × 4, or 2 per cap if you skip two holes) |
 | M3 pan | 8 mm | 8 | electronics box to left plate |
 | M3 pan | 8 mm | 4 | drag brake |
 | M3 pan | 8 mm | 4 | switch mount |

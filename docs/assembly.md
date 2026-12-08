@@ -1,6 +1,6 @@
 # Assembly instructions
 
-Work on a clear bench. Millimetres throughout. Do not install this machine as a pellet backstop.
+Work on a clear bench. Millimetres throughout. Fit the steel trap plate **before** any live fire. See `docs/trap.md`.
 
 ## 1. Print and clean
 
@@ -15,19 +15,20 @@ Cut 8 mm rod:
 | Supply | 180 mm |
 | Tractor | 200 mm |
 | Take-up | 190 mm |
+| Idler (above window) | 180 mm |
 
 Deburr. Test-fit 608ZZ.
 
 ## 3. Left plate (cam side)
 
-1. Press three 608ZZ into the inner bosses (supply, tractor, take-up).
-2. Screw six bearing caps on the outside with M3×8.
+1. Press four 608ZZ into the inner bosses (supply, tractor, take-up, **idler at the front-top**).
+2. Screw eight bearing caps on the outside with M3×8.
 3. Fit `switch_mount` and KW11-3Z so the roller will sit on the cam pitch at the tractor shaft. Do not tighten fully.
 4. Fit `drag_brake` with felt over the supply bearing.
 
 ## 4. Right plate (motor side)
 
-1. Press three 608ZZ, cap outside.
+1. Press four 608ZZ, cap outside.
 2. Bolt `motor_mount` over the tractor-shaft axis. The 37 mm gearbox face sits in the saddle; M3×10 into the motor face holes (typical 37 mm pattern is two M3 on a 25–31 mm spacing — the mount is slotted).
 3. Fit the motor. Shaft toward the plate, through the clearance hole, into `shaft_coupling_6_8`.
 
@@ -47,17 +48,19 @@ Outside right: GT2 pulley, then coupling to the motor.
 
 ## 6. Supply and take-up
 
+Idler: two `idler_sleeve` on the front-top shaft, lined up with the paper hole rows. No pins — the web only turns here.
+
 Supply: two `supply_hub` inboard of the bearings, set-screws on the shaft. Core slips over both.
 
 Take-up: `takeup_hub_idle` on the left; on the right, `takeup_hub_driven` + felt disc + `clutch_pressure_cap` + M4 nylock. GT2 pulley on the take-up shaft outside the right plate. Loop a 6 mm GT2 belt (or a 3 mm O-ring if you skipped pulleys) between tractor pulley and take-up pulley. Tension by the nylock, not by stretching the belt to breaking.
 
 ## 7. Close the frame
 
-1. Stand left plate. Insert supply, tractor, take-up shafts through its bearings.
+1. Stand left plate. Insert supply, tractor, take-up, and idler shafts through its bearings.
 2. Slide all hubs as in §5–6.
 3. Offer up the right plate. Coupling must engage the motor shaft.
 4. Fit four M4 threaded rods with printed spacers (`INNER_WIDTH` = 150 mm) in the corner holes. Nylock, do not crush the plates.
-5. Check shafts spin by hand. Paper path is: off the top of the supply roll, through `paper_guide_rear`, over the sprockets, down the `window_frame`, onto the take-up.
+5. Check shafts spin by hand. Paper path is: off the top of the supply roll, **over the idler** (two `idler_sleeve` on the 8 mm shaft above the window), **down the window face**, ~90° around the tractor sprockets, onto the take-up.
 
 ## 8. Cam timing
 
@@ -77,9 +80,10 @@ Wire per `electronics/wiring.md`. Box mounts on the left plate outside, below th
 3. Seat both hole rows on the pins. The rear guide should not scrape the pins.
 4. Tape the leader to the take-up core.
 5. Tighten the clutch until the take-up web is taut and holes are not oval.
-6. Screw the front cover on.
-7. START. Confirm one advance per interval.
+6. Slide `trap_housing` in from the front. Insert the **4 mm steel plate** at 35° (top leans back) with the rubber face toward the window. Drop `pellet_chute` so it meets the plate’s lower edge. Slide the `pellet_tray` drawer into the front mouth. Bolt the housing to the side plates.
+7. Screw on front, top, and rear covers. Window centre is at Z=140 mm — above the tractor/supply/take-up shafts, below the idler.
+8. START. Confirm one advance per interval. Do not shoot until the steel plate is in.
 
 ## Fastener count (assembly)
 
-See `bom/fasteners.md`. Typical: ~40× M3×8, 16× M3×12, 8× M3×16, 8× M4×40 threaded rod or hex, 8× M4 nylock, 4× M3 grub in the coupling, 2× M3 grub in sprockets, 3× M3 grub in hubs/cam/pulleys.
+See `bom/fasteners.md`. Typical: ~40× M3×8, 16× M3×12, 8× M3×16, **3×** M4 spacers (no rod through the window), 8× M4 nylock, 4× M3 grub in the coupling, 2× M3 grub in sprockets, 3× M3 grub in hubs/cam/pulleys. Eight bearing caps (4 shafts × 2). The visual STEP shows these screws in place.

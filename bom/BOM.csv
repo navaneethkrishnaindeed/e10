@@ -1,6 +1,6 @@
 category,item,spec,qty,unit,min_inr,rec_inr,supplier
 mechanical,shaft rod,8 mm silver steel 1 m,1,m,180,280,local hardware
-mechanical,bearing,608ZZ 8x22x7,6,pcs,15,25,Robu
+mechanical,bearing,608ZZ 8x22x7,8,pcs,15,25,Robu
 mechanical,M4 threaded rod,1 m,1,m,40,60,local
 mechanical,M4 nylock kit,nylock+washer,10,pcs,3,4,local
 mechanical,felt,1-2 mm 100x100,1,sheet,40,80,craft shop
