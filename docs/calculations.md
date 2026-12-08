@@ -158,7 +158,19 @@ Side plate: 200 mm (depth) × 180 mm (height) × 6 mm. Ender-class bed 220 × 22
 
 Machine outer width ≈ 150 inner + 12 plates + 40 motor + 20 cam ≈ **222 mm**. Motor hangs to the right; plates themselves are 162 mm across.
 
-## 12. 555 timing
+## 12. 2 m point of impact vs 10 m zero
+
+FWB 900 sight height from barrel centre \(H = 60\ \mathrm{mm}\) at full raiser (factory 27, with raisers 40–60). Centra Spy clicks cannot take this offset.
+
+Line of sight \(y=0\), bore at \(-H\), zero at 10 m, \(v \approx 168\ \mathrm{m/s}\):
+
+\[
+y(2) = -0.8 H + 0.2\,\mathrm{drop}(10) - \mathrm{drop}(2) \approx -45.2\ \mathrm{mm}
+\]
+
+Paper hit-black stays 6.1 mm at \(Z=140\). Aim plate is white; the aim black is \(6.1 \times 2/10 = 1.22\ \mathrm{mm}\) so it matches a 10 m inner-ring picture. Default \(Z = 185\); slot \(Z=155\ldots205\) (H ≈ 27–70 mm). Same CAD Y as the paper black. Velocity ±15 m/s moves the offset by < 0.5 mm. The front cover is cut out above the 80 mm window so the aim plate stays visible.
+
+## 13. 555 timing
 
 Monostable: \(T = 1.1\, R C\).
 
@@ -172,10 +184,10 @@ Selected: \(C = 47\ \mu\mathrm{F}\) (low-leakage electrolytic or film), \(R = R_
 
 Mark the panel at 20 / 40 / 60 s after a stopwatch calibration. Electrolytic tolerance ±20 %; CMOS 555 is mandatory (see electronics).
 
-## 13. Noise
+## 14. Noise
 
 Geared DC at 20–30 RPM: gearbox whine, estimated 40–55 dB at 1 m. Cam click once per cycle. No stepper resonance.
 
-## 14. What was not guessed
+## 15. What was not guessed
 
 Motor torque, sprocket diameter, RC values, roll OD, and shaft length all come from the equations above plus the ISO 2784 hole standard. If paper_width changes, `params.py` recomputes hole span, inner width, and shaft length; torque barely changes (tension is set by the clutch, not by width, until the web is very wide).

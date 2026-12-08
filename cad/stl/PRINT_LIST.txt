@@ -8,6 +8,8 @@ takeup_hub_idle.stl          x1
 takeup_hub_driven.stl        x1
 paper_guide_rear.stl         x1
 window_frame.stl             x1
+aim_rail.stl                 x1
+aim_slider.stl               x1
 motor_mount.stl              x1
 shaft_coupling_6_8.stl       x1
 cam_disc.stl                 x1

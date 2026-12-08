@@ -97,6 +97,38 @@ WINDOW_CZ = 140.0  # world Z / plate Y of aperture centre
 WINDOW_Z0 = WINDOW_CZ - WINDOW / 2.0  # 100
 WINDOW_Z1 = WINDOW_CZ + WINDOW / 2.0  # 180
 
+# --- 2 m vs 10 m zero (FWB 900 + Centra Spy, front tunnel raised with rear) ---
+# Pellet at 2 m is below the line of sight: 0.8*H - 0.2*drop_10 + drop_2.
+SIGHT_H_MM = 60.0  # FWB published max, barrel centre to LOS
+PELLET_V_MPS = 168.2  # 7.5 J, 0.53 g
+SHOOT_M = 2.0
+ZERO_M = 10.0
+TARGET_BLACK_D = 6.1  # paper hit-black (ISSF)
+# Same angular size as 6.1 mm at 10 m, seen at 2 m.
+AIM_DOT_D = TARGET_BLACK_D * (SHOOT_M / ZERO_M)  # 1.22
+AIM_PLATE = 25.0  # white square around the aim dot
+HIT_Z = WINDOW_CZ  # paper 6.1 mm black, window centreline
+AIM_SLOT_Z0 = 155.0  # covers H≈27 (aim Z≈159) through H≈70 (aim Z≈193)
+AIM_SLOT_Z1 = 205.0
+AIM_RAIL_H = 62.0
+AIM_RAIL_Z0 = 151.0  # print Y=0; slot starts +4 → 155
+AIM_COVER_CUT_W = 32.0
+AIM_COVER_CUT_Z0 = 152.0
+
+
+def drop_mm(distance_m: float, v_mps: float = PELLET_V_MPS) -> float:
+    return 0.5 * 9.80665 * (distance_m / v_mps) ** 2 * 1000.0
+
+
+def poi_below_los_mm(h_mm: float = SIGHT_H_MM, v_mps: float = PELLET_V_MPS) -> float:
+    """How far below the aim mark the pellet hits at SHOOT_M, given a ZERO_M zero."""
+    d, D = SHOOT_M, ZERO_M
+    return h_mm * (1.0 - d / D) - (d / D) * drop_mm(D, v_mps) + drop_mm(d, v_mps)
+
+
+AIM_OFFSET_MM = poi_below_los_mm()  # ~45.2 at H=60
+AIM_Z = HIT_Z + AIM_OFFSET_MM  # ~185.2, default slider (slot 155–205)
+
 # --- Pellet trap (4.5 mm air-rifle, ~7 J). Steel is bought, not printed. ---
 TRAP_STEEL_T = 4.0
 TRAP_STEEL_W = 130.0  # must stay inside INNER_WIDTH 150
@@ -131,6 +163,8 @@ def summary() -> str:
         f"window_z={WINDOW_Z0:.0f}..{WINDOW_Z1:.0f} centre={WINDOW_CZ}",
         f"tractor_z={TRACTOR_XY[1]} (must be < {WINDOW_Z0})",
         f"idler_z={IDLER_XY[1]} (must be > {WINDOW_Z1})",
+        f"aim_offset={AIM_OFFSET_MM:.1f}mm (H={SIGHT_H_MM}, 2m vs 10m zero)",
+        f"aim_z={AIM_Z:.1f} hit_z={HIT_Z} slot={AIM_SLOT_Z0:.0f}..{AIM_SLOT_Z1:.0f}",
         f"bed_ok_plates={PLATE_W <= BED and PLATE_H <= BED}",
     ]
     return "\n".join(lines)

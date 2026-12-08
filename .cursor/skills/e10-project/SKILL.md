@@ -36,7 +36,7 @@ Compact PETG + hardware machine that **presents a new 6.1 mm ISSF-style black** 
 
 World CAD: **X back→front, Y left→right, Z up**. Aiming window on +X. Window Z = 100–180 (centre 140). Tractor/supply/take-up shafts **below** Z=100. Idler **above** Z=180 at `IDLER_XY=(188,188)`.
 
-Paper path (current CAD, overrides older wording in `docs/architecture.md`): supply rear → over top idler → **down the window face** (targets + hole rows) → wrap tractor sprockets → take-up.
+Paper path (current CAD, overrides older wording in `docs/architecture.md`): supply rear → over top idler → **down the window face** (one hit-black + hole rows) → wrap tractor sprockets → take-up. Aiming at 2 m with a 10 m zero is a separate **Z-only** `aim_rail` / `aim_slider` on the front centreline (see `params.AIM_Z`).
 
 ## What to print vs buy
 

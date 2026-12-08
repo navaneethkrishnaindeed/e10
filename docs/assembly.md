@@ -81,8 +81,9 @@ Wire per `electronics/wiring.md`. Box mounts on the left plate outside, below th
 4. Tape the leader to the take-up core.
 5. Tighten the clutch until the take-up web is taut and holes are not oval.
 6. Slide `trap_housing` in from the front. Insert the **4 mm steel plate** at 35° (top leans back) with the rubber face toward the window. Drop `pellet_chute` so it meets the plate’s lower edge. Slide the `pellet_tray` drawer into the front mouth. Bolt the housing to the side plates.
-7. Screw on front, top, and rear covers. Window centre is at Z=140 mm — above the tractor/supply/take-up shafts, below the idler.
-8. START. Confirm one advance per interval. Do not shoot until the steel plate is in.
+7. Bolt `aim_rail` to the **top centre** of `window_frame` (two M3). Slide the **white** `aim_slider` (Z only, centreline). Paint a **1.22 mm** black on the plate centre (same angle as 6.1 mm at 10 m). Default lock at Z ≈ 185 mm (H = 60 mm). Aim at that small black; the pellet hits the paper 6.1 mm at Z = 140. After one 2 m group, slide Z, then lock. Front cover has a cut-out so it does not hide this plate. No left/right motion.
+8. Screw on front, top, and rear covers. Window centre is at Z=140 mm — above the tractor/supply/take-up shafts, below the idler.
+9. START. Confirm one advance per interval. Do not shoot until the steel plate is in.
 
 ## Fastener count (assembly)
 

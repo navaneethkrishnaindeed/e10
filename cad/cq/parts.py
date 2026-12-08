@@ -251,7 +251,53 @@ def window_frame() -> cq.Workplane:
             .extrude(16)
         )
         body = body.cut(hs)
+    # Aim-rail mount, top centre, on the machine midline (no left/right).
+    for x in (-8.0, 8.0):
+        hs = (
+            cq.Workplane("XY")
+            .transformed(offset=(x, outer_h / 2.0 - 4.0, -1))
+            .circle(P.M3_CLR / 2.0)
+            .extrude(16)
+        )
+        body = body.cut(hs)
     return body
+
+
+def aim_rail() -> cq.Workplane:
+    """Vertical slot on the front centreline. Print Y → world Z. No Y travel."""
+    w, h, t = 22.0, P.AIM_RAIL_H, 4.0
+    slot_len = P.AIM_SLOT_Z1 - P.AIM_SLOT_Z0
+    body = cq.Workplane("XY").box(w, h, t, centered=(True, False, False))
+    slot = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, 4.0 + slot_len / 2.0, -1))
+        .box(3.4, slot_len, t + 4, centered=(True, True, False))
+    )
+    body = body.cut(slot)
+    mount_y = (P.WINDOW_CZ + P.WINDOW / 2.0 + 4.0) - P.AIM_RAIL_Z0  # world Z=184
+    for x in (-8.0, 8.0):
+        hs = (
+            cq.Workplane("XY")
+            .transformed(offset=(x, mount_y, -1))
+            .circle(P.M3_CLR / 2.0)
+            .extrude(10)
+        )
+        body = body.cut(hs)
+    return body
+
+
+def aim_slider() -> cq.Workplane:
+    """White square. Black 1.22 mm circle is a separate assembly solid."""
+    a = P.AIM_PLATE
+    body = cq.Workplane("XY").box(a, a, 3.0, centered=(True, True, False))
+    # Lock screw above the 1.22 mm black so the sight picture is not a hole.
+    hole = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, 8.0, -1))
+        .circle(P.M3_CLR / 2.0)
+        .extrude(8)
+    )
+    return body.cut(hole)
 
 
 def motor_mount() -> cq.Workplane:
@@ -569,6 +615,13 @@ def front_cover() -> cq.Workplane:
         .box(P.WINDOW, P.WINDOW, 6, centered=(True, False, False))
     )
     body = body.cut(win)
+    # Aim plate sits above the 80 mm window; lid must not hide it (open through the top).
+    aim_cut = (
+        cq.Workplane("XY")
+        .transformed(offset=(0, P.AIM_COVER_CUT_Z0, -1))
+        .box(P.AIM_COVER_CUT_W, P.PLATE_H - P.AIM_COVER_CUT_Z0 + 4.0, 6, centered=(True, False, False))
+    )
+    body = body.cut(aim_cut)
     for y in (8.0, P.PLATE_H - 8.0):
         for x in (-w / 2 + 8, w / 2 - 8):
             hs = (
@@ -814,6 +867,8 @@ PARTS = {
     "takeup_hub_driven": takeup_hub_driven,
     "paper_guide_rear": paper_guide_rear,
     "window_frame": window_frame,
+    "aim_rail": aim_rail,
+    "aim_slider": aim_slider,
     "motor_mount": motor_mount,
     "shaft_coupling_6_8": shaft_coupling_6_8,
     "cam_disc": cam_disc,

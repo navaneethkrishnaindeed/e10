@@ -25,6 +25,7 @@ BLACK = cq.Color(0.05, 0.05, 0.05)
 RUBBER = cq.Color(0.15, 0.15, 0.15)
 TRAY = cq.Color(0.35, 0.35, 0.38)
 COVER = cq.Color(0.25, 0.45, 0.65, 0.85)
+WHITE = cq.Color(0.94, 0.94, 0.92)
 
 # Pull lids off the body so the interior is visible in the STEP.
 EXPLODE_FRONT = 100.0
@@ -301,6 +302,37 @@ def build_assembly() -> cq.Assembly:
         .translate((P.PLATE_W + 0.5, mid, P.WINDOW_CZ))
     )
     _add(assy, wf, "window_frame", PETG2)
+    _add(
+        assy,
+        _front_panel(PARTS["aim_rail"](), P.PLATE_W + 8.0).translate((0, 0, P.AIM_RAIL_Z0)),
+        "aim_rail",
+        PETG2,
+    )
+    _add(
+        assy,
+        _front_panel(PARTS["aim_slider"](), P.PLATE_W + 12.0).translate((0, 0, P.AIM_Z)),
+        "aim_slider",
+        WHITE,
+    )
+    _add(
+        assy,
+        _front_panel(H.aim_dot(), P.PLATE_W + 13.5).translate((0, 0, P.AIM_Z)),
+        "aim_dot",
+        BLACK,
+    )
+    _add(
+        assy,
+        _m3_at(P.PLATE_W + 14.0, mid, P.AIM_Z + 8.0, ry=90, length=12),
+        "m3_aim_lock",
+        STEEL,
+    )
+    for i, dy in enumerate((-8.0, 8.0)):
+        _add(
+            assy,
+            _m3_at(P.PLATE_W + 10.0, mid + dy, P.WINDOW_CZ + P.WINDOW / 2.0 + 4.0, ry=90, length=12),
+            f"m3_aim_rail_{i}",
+            STEEL,
+        )
     for i, (wy, wz) in enumerate(
         ((mid - 60, P.WINDOW_CZ - 44), (mid + 60, P.WINDOW_CZ - 44), (mid - 60, P.WINDOW_CZ + 44), (mid + 60, P.WINDOW_CZ + 44))
     ):

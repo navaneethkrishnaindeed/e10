@@ -13,5 +13,6 @@ Facts later agents keep getting wrong:
 9. Architecture.md still describes an older “sprocket then window” order. **CAD path wins.**
 10. No live-fire or measurement validation has been done. Punch-jig vs sprocket pitch, cam vs 6.1 mm in the window, and clutch are unproven.
 11. User wants answers short and literal; say when something is visual-only or untested.
+12. 2 m use with a 10 m FWB 900 + Centra Spy zero: white `aim_slider` with a **1.22 mm** black (not 6.1 mm) on a Z-only centreline rail (slot 155–205, default Z≈185); paper hit is 6.1 mm at Z=140. Front cover is notched so it does not hide the aim plate. Do not add left/right travel.
 
 Python that works here: `C:\Users\NavaneethKrishna\AppData\Local\Programs\Python\Python312\python.exe`.

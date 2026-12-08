@@ -148,9 +148,14 @@ def paper_web(height: float, thick: float = 0.5) -> cq.Workplane:
 
 
 def target_dot() -> cq.Workplane:
-    black = cq.Workplane("XY").circle(3.05).extrude(0.2)
+    black = cq.Workplane("XY").circle(P.TARGET_BLACK_D / 2.0).extrude(0.2)
     white = cq.Workplane("XY").circle(0.25).extrude(0.25)
     return black.cut(white)
+
+
+def aim_dot() -> cq.Workplane:
+    """1.22 mm black: same angle as 6.1 mm at 10 m, viewed at 2 m."""
+    return cq.Workplane("XY").circle(P.AIM_DOT_D / 2.0).extrude(0.5)
 
 
 def _ribbon(x1: float, z1: float, x2: float, z2: float, y_mid: float, thick: float) -> cq.Workplane:
@@ -242,23 +247,20 @@ def paper_web_path() -> cq.Workplane:
         if cutter is not None:
             body = body.cut(cutter)
 
-    # 6.1 mm blacks on the vertical window face (toward +X / shooter), 50.8 mm pitch
+    # One 6.1 mm hit-black on the window face, machine centreline (aim disc is on the rail).
     x_face = p_idl_front[0] + t / 2.0 - 0.05
-    for i in (-1, 0, 1):
-        zc = P.WINDOW_CZ + i * P.ADVANCE_MM
-        black = (
-            cq.Workplane("YZ")
-            .workplane(offset=x_face)
-            .center(y_mid, zc)
-            .circle(3.05)
-            .extrude(0.4)
-        )
-        white = (
-            cq.Workplane("YZ")
-            .workplane(offset=x_face - 0.1)
-            .center(y_mid, zc)
-            .circle(0.25)
-            .extrude(0.55)
-        )
-        body = body.union(black).cut(white)
-    return body
+    black = (
+        cq.Workplane("YZ")
+        .workplane(offset=x_face)
+        .center(y_mid, P.HIT_Z)
+        .circle(P.TARGET_BLACK_D / 2.0)
+        .extrude(0.4)
+    )
+    white = (
+        cq.Workplane("YZ")
+        .workplane(offset=x_face - 0.1)
+        .center(y_mid, P.HIT_Z)
+        .circle(0.25)
+        .extrude(0.55)
+    )
+    return body.union(black).cut(white)

@@ -18,6 +18,8 @@ Walls are “perimeters” in typical slicer language. Infill is gyroid or cubic
 | takeup_hub_idle | 1 | PETG | Axis vertical | 40 % | 4 | Ø31.6 × 16 | Opposite core support | 8 mm shaft, M3 set |
 | paper_guide_rear | 1 | PETG | Flat on bed | 30 % | 3 | 140 × 20 × 12 | Entry flare | M3 to plates |
 | window_frame | 1 | PETG | Flat on bed | 30 % | 3 | 140 × 90 × 8 | Presentation aperture 80×80 | M3 |
+| aim_rail | 1 | PETG | Flat on bed | 30 % | 3 | 22 × 62 × 4 | Z-slot 155–205, centreline only | M3 × 2 to frame |
+| aim_slider | 1 | PETG | Flat on bed | 20 % | 3 | 25 × 25 × 3 | White plate; paint 1.22 mm black | M3 lock above the dot |
 | motor_mount | 1 | PETG | Back on bed | 50 % | 4 | 50 × 50 × 12 | 37 mm gearbox flange | M3 × 4 motor, M3 to plate |
 | shaft_coupling_6_8 | 1 | PETG | Axis vertical | 50 % | 5 | Ø22 × 28 | 6 mm D-shaft to 8 mm | 4 × M3 grub |
 | cam_disc | 1 | PETG | Flat on bed | 40 % | 4 | Ø50 × 8 | 3-lobe index | M3 set, 8 mm shaft |
